@@ -34,15 +34,33 @@ public class PlayerController : MonoBehaviour {
             desiredPosition += new Vector2Int(0, 1);
         }
 
-        // Check validity of desired position
-        if (desiredPosition.x > 0
-            && desiredPosition.x < BoardManager.SIZE
-            && desiredPosition.y > 0
-            && desiredPosition.y < BoardManager.SIZE
-            && boardManager.Board[desiredPosition.x, desiredPosition.y] == false)
+        // Check if player in bounds and not moving in wall
+        if (desiredPosition.x < 0
+            || desiredPosition.x >= BoardManager.SIZE
+            || desiredPosition.y < 0
+            || desiredPosition.y >= BoardManager.SIZE
+            || boardManager.Board[desiredPosition.y, desiredPosition.x] == TileType.Wall)
+            return;
+
+        // Check if player is trying to move on box
+        if (boardManager.Board[desiredPosition.y, desiredPosition.x] == TileType.Box)
         {
-            playerPosition = desiredPosition;
-            UpdateTransformPosition();
+            // Calculate box desired position
+            Vector2Int boxDesiredPosition = desiredPosition + (desiredPosition - playerPosition);
+
+            // Check if box is trying to move on another box or wall
+            if (boardManager.Board[boxDesiredPosition.y, boxDesiredPosition.x] == TileType.Wall
+                || boardManager.Board[boxDesiredPosition.y, boxDesiredPosition.x] == TileType.Box)
+                return;
+
+            // Update box on board
+            boardManager.Board[desiredPosition.y, desiredPosition.x] = TileType.Floor;
+            boardManager.Board[boxDesiredPosition.y, boxDesiredPosition.x] = TileType.Box;
+            boardManager.RedrawBoard();
         }
+
+        // Update player
+        playerPosition = desiredPosition;
+        UpdateTransformPosition();
     }
 }

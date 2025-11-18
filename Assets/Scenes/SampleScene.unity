@@ -247,6 +247,8 @@ MonoBehaviour:
   playerPrefab: {fileID: 7526440686485484247, guid: ba9bd386ae8278b419e4bcc3ad9ff79e, type: 3}
   floorPrefab: {fileID: 3459942524898148469, guid: 2cf2242cd3a38394a9aaf16700100d92, type: 3}
   wallPrefab: {fileID: 6758043706474828802, guid: 762799ac1161d8b4cb52b78205d220d1, type: 3}
+  boxPrefab: {fileID: 7526440686485484247, guid: 92ebbeadbe2cc0040a4eb079117465a5, type: 3}
+  level: {fileID: 11400000, guid: 57dee33bfb80b4747a4eb007a83b760b, type: 2}
 --- !u!4 &1229733884
 Transform:
   m_ObjectHideFlags: 0
